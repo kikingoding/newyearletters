@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Year Letters</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Patrick+Hand&family=Poppins:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="home">
+    <h1>New year Letters</h1>
+    <p>Cari namamu, lalu buka suratmu.</p>
+    <div id="list"></div>
+  </main>
+
+  <dialog id="box">
+    <form id="form">
+      <h2 id="who"></h2>
+      <label for="pass">Masukkan sandi</label>
+      <input id="pass" type="password" required autocomplete="off">
+      <p id="error" role="alert"></p>
+      <button class="primary">Buka surat</button>
+      <button type="button" id="cancel">Batal</button>
+    </form>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

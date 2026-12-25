@@ -1,0 +1,128 @@
+:root { --red:#b5101c; --yellow:#ffe338; --ink:#222; --paper:#fff; }
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  min-height:100vh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:20px; padding:20px;
+  background:#7a0b12; color:var(--ink); font-family:Poppins, sans-serif;
+}
+.card {
+  width:100%; max-width:980px; display:grid; grid-template-columns:46% 54%;
+  background:var(--paper); box-shadow:0 18px 40px #7a0b1340;
+}
+.left {
+  position:relative; background:var(--red); padding:48px 44px 24px;
+  display:flex; flex-direction:column; align-items:center; gap:28px;
+}
+
+
+.stamp { position:relative; width:100%; max-width:330px; background:var(--paper); padding:24px; }
+.stamp::before {
+  content:""; position:absolute; inset:-9px; pointer-events:none;
+  background:radial-gradient(circle, var(--red) 8px, transparent 9px) 0 0 / 26px 26px round;
+  /* hanya tampilkan bagian tepi */
+  padding:18px;
+    mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+}
+.photo {
+  display:grid; place-items:center; aspect-ratio:3/4; overflow:hidden;
+  background:#eee; cursor:pointer; text-align:center; color:#666;
+}
+.photo img { width:100%; height:100%; object-fit:cover; }
+[hidden] { display:none !important; }
+
+.star {
+  position:absolute; background:var(--yellow); aspect-ratio:1;
+  clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  animation:wiggle 3s ease-in-out infinite;
+}
+.star-top { width:110px; top:30px; right:-40px; }
+.star-bottom { width:85px; left:10px; bottom:80px; animation-delay:-1.5s; }
+@keyframes wiggle { 50% { transform:rotate(12deg) scale(1.06); } }
+
+.love { background:var(--paper); padding:6px 28px; font-size:.9rem; }
+.love span { color:var(--red); }
+
+.right { padding:36px 44px; }
+h1 {
+  font-family:"Great Vibes", cursive; font-weight:400; color:var(--red);
+  font-size:clamp(3rem,7vw,4.8rem); line-height:1; text-align:center;
+}
+#heart { border:0; background:none; color:var(--red); font-size:2.2rem; cursor:pointer; }
+.from { display:flex; gap:10px; align-items:end; margin:26px 0 22px; color:var(--red); }
+.from span {
+  flex:1; text-align:center; border-bottom:1.5px solid var(--red);
+  color:var(--ink); font-family:"Patrick Hand", cursive; font-size:1.1rem;
+}
+#message { font-family:"Patrick Hand", cursive; font-size:1.15rem; line-height:1.5; }
+
+#replay {
+  background:var(--red); color:#fff; border:0; border-radius:30px;
+  padding:10px 24px; font:inherit; cursor:pointer;
+}
+.floating {
+  position:fixed; color:var(--red); pointer-events:none;
+  animation:fly 1.6s ease-out forwards;
+}
+@keyframes fly { to { transform:translateY(-180px) rotate(25deg); opacity:0; } }
+
+@media (max-width:720px) {
+  .card { grid-template-columns:1fr; }
+  .right { padding:28px 22px; }
+  .star-top { right:8px; }
+}
+@media (prefers-reduced-motion:reduce) { .star { animation:none; } }
+
+#message { white-space:pre-line; }
+.photo { cursor:default; }
+.back { color:var(--red); }
+
+/* Halaman utama */
+.home { width:100%; max-width:860px; background:var(--paper); border:14px solid var(--red); padding:28px 20px; text-align:center; }
+#list { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:14px; margin-top:24px; }
+.name {
+  background:var(--paper); border:3px dashed var(--red); padding:18px 8px; cursor:pointer;
+  font:1.15rem "Patrick Hand", cursive; color:var(--ink); overflow-wrap:anywhere;
+}
+.name:hover, .name:focus-visible { background:var(--red); color:#fff; }
+dialog { margin:auto; border:8px solid var(--red); padding:24px; width:min(90vw,340px); text-align:center; }
+dialog::backdrop { background:#3a0508aa; }
+dialog h2 { color:var(--red); font:400 2.6rem "Great Vibes", cursive; }
+dialog input { width:100%; margin-top:8px; padding:10px; font:inherit; border:1.5px solid var(--red); }
+#error { color:var(--red); min-height:1.6em; font-size:.85rem; }
+dialog button { font:inherit; border:0; background:none; padding:8px 16px; cursor:pointer; }
+dialog .primary { background:var(--red); color:#fff; border-radius:30px; }
+
+/* Tombol lagu */
+#musik {
+  position:fixed; right:16px; bottom:16px;
+  background:var(--red); color:#fff; border:2px solid #fff;
+  border-radius:30px; padding:10px 18px; font:inherit; cursor:pointer;
+}
+.fotoku {
+  width:220px; height:220px; object-fit:cover;
+  border-radius:50%; border:6px solid var(--red);
+  display:block; margin:0 auto 16px;
+}
+.masuk {
+  display:inline-block; margin-top:20px; padding:12px 28px;
+  background:var(--red); color:#fff;
+  border-radius:30px; text-decoration:none;
+}
+.awal {
+  display:flex; align-items:center; gap:36px; text-align:left;
+}
+.awal .fotoku { flex-shrink:0; margin:0; }
+.awal h1 { text-align:left; line-height:1.2; }
+.awal p { margin-top:20px; }
+
+@media (max-width:720px) {
+  .awal { flex-direction:column; text-align:center; }
+  .awal h1 { text-align:center; }
+}
+.awal h1 {
+  white-space:nowrap;
+  font-size:clamp(2rem, 6vw, 4rem);
+}
